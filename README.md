@@ -2,6 +2,10 @@
 
 A beginner-friendly, mobile-first PWA for the IDEA LAB-1 classroom project. The app combines a demo map, short learning guide, community observations, corridor assessments, a simple connectivity graph, stewardship pledges, and a local dashboard.
 
+## Install the Android APK
+
+**[Download the latest BGEN APK](https://github.com/palv10865/bgen-app/releases/latest/download/bgen-app-debug.apk)** from GitHub Releases. This debug-signed APK is for testing and sideloading; Android may ask you to allow installs from your browser. A new APK is published automatically when a `v*` version tag is pushed. Since each CI run uses a temporary debug signing key, uninstall an older debug APK before installing a newer one.
+
 > **DEMO DATA:** All included places, reports, and example scores are invented for demonstration around Mira Road, Thane. They are not verified field observations or survey data. Do not use the ranking or graph as an ecological decision tool.
 
 ## Project tree
@@ -56,20 +60,20 @@ On Android Chrome, visit the HTTPS deployment and use **Install app** / **Add to
 
 Neither option requires a paid API or API key. OpenStreetMap tile availability and usage policy still apply.
 
-## Optional Android APK with Capacitor
+## Build the Android APK with Capacitor
 
-Install Node.js LTS, Android Studio, and the Android SDK first. In a terminal opened in `bgen-app`:
+Install Node.js 24 LTS, Android Studio, and the Android SDK first. In a terminal opened in `bgen-app`:
 
 ```bash
-npm install
-npx cap init BGEN org.studentai.bgen --web-dir www
+npm ci
 npm run build
-npx cap add android
-npx cap sync
+npx cap sync android
 npx cap open android
 ```
 
 In Android Studio, select **Build → Build Bundle(s) / APK(s) → Build APK(s)**. The generated APK is for testing; review signing and privacy requirements before distribution. After changing web files, run `npm run build` and `npx cap sync` again.
+
+The GitHub Actions workflow builds and attaches `bgen-app-debug.apk` to a GitHub Release whenever a version tag such as `v1.0.0` is pushed. Debug builds are installable for testing but are not production release-signing credentials.
 
 ## Data, privacy, and security notes
 

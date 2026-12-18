@@ -1,0 +1,8 @@
+{
+  "appId": "org.studentai.bgen",
+  "appName": "BGEN",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
