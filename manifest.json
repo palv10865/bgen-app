@@ -1,0 +1,14 @@
+{
+  "name": "BGEN – Blue-Green Ecological Network & Corridor Protection Platform",
+  "short_name": "BGEN",
+  "description": "An offline-first learning and community stewardship tool for connected blue-green landscapes.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f8f5",
+  "theme_color": "#0e725b",
+  "icons": [
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

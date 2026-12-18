@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e725b">
+  <meta name="description" content="BGEN is an offline-first learning and stewardship tool for blue-green ecological corridors.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' https://unpkg.com 'unsafe-inline'; img-src 'self' data: blob: https://*.tile.openstreetmap.org; font-src 'self' https://unpkg.com; connect-src 'self' https://*.tile.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <title>BGEN | Blue-Green Ecological Network</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="BGEN home">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span><strong>BGEN</strong><small>Blue-Green Ecological Network</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="demo-pill"><span aria-hidden="true">●</span> DEMO DATA</span>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      <label class="sr-only" for="role-select">Choose your role</label>
+      <select id="role-select" class="role-select" aria-label="Choose your role">
+        <option value="Visitor">Visitor</option>
+        <option value="Volunteer">Volunteer</option>
+        <option value="Coordinator">Coordinator</option>
+      </select>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page active" id="page-home" data-page="home" aria-labelledby="home-title">
+      <div class="page-heading">
+        <div><p class="eyebrow">MIRA ROAD · THANE · INDIA</p><h1 id="home-title">Explore the living network</h1>
+          <p class="muted">See how water, green patches and wildlife corridors connect.</p></div>
+        <span class="offline-state" id="connection-state"><span class="status-dot"></span><span>Checking connection…</span></span>
+      </div>
+      <div class="quick-actions" aria-label="Quick actions">
+        <button class="action-card" data-go="learn" type="button"><span class="action-icon">✳</span><strong>Learn</strong><small>Explore the basics</small></button>
+        <button class="action-card" data-go="report" type="button"><span class="action-icon">＋</span><strong>Report a threat</strong><small>Share an observation</small></button>
+        <button class="action-card" data-go="assess" type="button"><span class="action-icon">◈</span><strong>Assess a corridor</strong><small>Score a connection</small></button>
+        <button class="action-card" data-go="pledge" type="button"><span class="action-icon">♡</span><strong>Take a pledge</strong><small>Care for your place</small></button>
+      </div>
+      <div class="map-toolbar">
+        <div><h2>Demo landscape</h2><p class="muted small">Illustrative locations only—not verified survey data.</p></div>
+        <button class="button button-outline" id="locate-me" type="button">◎ Use my location</button>
+      </div>
+      <div class="map-layout">
+        <div id="map" class="map" role="application" aria-label="Map of demo ecological assets around Mira Road"><div class="empty-state">Loading interactive demo map…</div></div>
+        <aside class="map-sidebar">
+          <h3>Map layers</h3>
+          <div class="layer-list">
+            <label><input type="checkbox" data-layer="water" checked> <span class="legend-swatch water"></span>Water bodies</label>
+            <label><input type="checkbox" data-layer="green" checked> <span class="legend-swatch green"></span>Green patches</label>
+            <label><input type="checkbox" data-layer="corridors" checked> <span class="legend-swatch corridor"></span>Corridors</label>
+            <label><input type="checkbox" data-layer="threats" checked> <span class="legend-swatch threat"></span>Threat reports</label>
+            <label><input type="checkbox" data-layer="barriers" checked> <span class="legend-swatch barrier"></span>Barriers</label>
+            <label><input type="checkbox" data-layer="actions" checked> <span class="legend-swatch action"></span>Action sites</label>
+          </div>
+          <div class="map-note"><strong>Respect the place</strong><p>Locations are approximate. Do not trespass or approach hazards to confirm a map item.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="page-learn" data-page="learn" aria-labelledby="learn-title">
+      <div class="page-heading"><div><p class="eyebrow">FIELD GUIDE</p><h1 id="learn-title">A connected landscape is a healthier one</h1><p class="muted">The blue-green network links water and natural areas so people and nature can thrive.</p></div></div>
+      <div class="concept-grid" id="concept-grid"></div>
+      <div class="two-column">
+        <article class="panel"><h2>Common pressures</h2><ul class="friendly-list" id="threat-list"></ul></article>
+        <article class="panel accent-panel"><p class="eyebrow">WHY IT MATTERS</p><h2>Nature supports everyday life</h2><p>Connected ecosystems can help manage floodwater, cool neighbourhoods, filter water, store carbon, support pollinators and provide space for wellbeing.</p><p class="small muted">Learning material only. Local ecology is complex; consult qualified practitioners before making decisions.</p></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-report" data-page="report" aria-labelledby="report-title">
+      <div class="page-heading"><div><p class="eyebrow">COMMUNITY OBSERVATION</p><h1 id="report-title">Report a threat</h1><p class="muted">Share what you noticed from a safe, public place. Location is approximate for visitors and volunteers.</p></div></div>
+      <form class="panel form-panel" id="report-form">
+        <div class="form-grid">
+          <label>Threat type<select id="report-type" required><option value="">Choose a type</option><option>Dumping</option><option>Encroachment</option><option>Tree cutting</option><option>Pollution</option><option>Barrier</option><option>Other</option></select></label>
+          <label>Date observed<input id="report-date" type="date" required></label>
+          <label class="full-width">Short description <span class="muted">(max 300 characters)</span><textarea id="report-description" rows="4" maxlength="300" required placeholder="Describe only what you observed. Avoid personal details."></textarea><span class="form-hint" id="description-count">0 / 300</span></label>
+          <fieldset class="full-width location-field"><legend>Approximate location</legend><p class="small muted">Click the map or use GPS. Exact coordinates are visible only to Coordinators.</p><div id="report-map" class="report-map"></div><div class="inline-actions"><button class="button button-outline" id="report-gps" type="button">◎ Use my GPS</button><span id="selected-location" class="small muted">No location selected</span></div></fieldset>
+          <label class="full-width">Optional photo <span class="muted">(JPG or PNG, up to 2 MB; GPS metadata is removed)</span><input id="report-photo" type="file" accept="image/jpeg,image/png"><span class="form-hint" id="photo-feedback"></span></label>
+        </div>
+        <div class="privacy-callout">Please do not photograph people, private property, or sensitive wildlife locations.</div>
+        <div class="form-footer"><span class="small muted">New reports are saved as pending.</span><button class="button button-primary" type="submit">Submit report</button></div>
+      </form>
+      <div class="panel section-gap"><div class="section-title"><div><h2>Recent reports</h2><p class="small muted">Personal names and exact locations are not shown here.</p></div></div><div id="reports-list"></div></div>
+    </section>
+
+    <section class="page" id="page-assess" data-page="assess" aria-labelledby="assess-title">
+      <div class="page-heading"><div><p class="eyebrow">FIELD ASSESSMENT</p><h1 id="assess-title">Check a corridor connection</h1><p class="muted">Give each criterion a score from 0 (poor) to 3 (good). This is a learning aid, not a professional ecological survey.</p></div></div>
+      <div class="two-column">
+        <form class="panel form-panel" id="assessment-form">
+          <label>Corridor segment<select id="corridor-select" required></select></label>
+          <div id="criteria-list" class="criteria-list"></div>
+          <div class="score-total"><span>Total score</span><strong><span id="score-total">0</span><small> / 18</small></strong></div>
+          <button class="button button-primary full-button" type="submit">Save assessment</button>
+        </form>
+        <article class="panel"><div class="section-title"><div><p class="eyebrow">SEGMENT HISTORY</p><h2 id="history-title">Select a corridor</h2></div></div><div id="assessment-history"></div><canvas id="history-chart" height="210" aria-label="Assessment scores over time"></canvas></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-priority" data-page="priority" aria-labelledby="priority-title">
+      <div class="page-heading"><div><p class="eyebrow">WHERE TO FOCUS</p><h1 id="priority-title">Corridor priorities</h1><p class="muted">A simple demo ranking combines low condition scores with high connection importance.</p></div></div>
+      <div class="priority-note">Use this indicative ranking for discussion only. It is not a funding decision or verified ecological assessment.</div>
+      <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Demo segment</th><th>Latest score</th><th>Importance</th><th>Priority index</th></tr></thead><tbody id="priority-table"></tbody></table></div></div>
+    </section>
+
+    <section class="page" id="page-graph" data-page="graph" aria-labelledby="graph-title">
+      <div class="page-heading"><div><p class="eyebrow">NETWORK SCIENCE</p><h1 id="graph-title">How connected is the network?</h1><p class="muted">Patches are vertices; corridors are edges. Try removing a patch to see what depends on it.</p></div></div>
+      <div class="graph-layout">
+        <article class="panel graph-panel"><div class="graph-canvas-wrap"><canvas id="network-graph" aria-label="Demo patch and corridor network"></canvas></div><div id="graph-summary" class="graph-summary"></div></article>
+        <aside class="panel"><h2>Explore the graph</h2><p class="small muted">Articulation points are patches whose removal increases the number of disconnected groups.</p><label>Temporarily remove a patch<select id="remove-patch"><option value="">None — show full network</option></select></label><div id="graph-findings" class="graph-findings"></div></aside>
+      </div>
+    </section>
+
+    <section class="page" id="page-pledge" data-page="pledge" aria-labelledby="pledge-title">
+      <div class="page-heading"><div><p class="eyebrow">SMALL ACTIONS MATTER</p><h1 id="pledge-title">Make a stewardship pledge</h1><p class="muted">Choose actions you can take safely and respectfully. Only the pledge choices and date are saved.</p></div></div>
+      <form class="panel pledge-panel" id="pledge-form">
+        <label class="pledge-option"><input type="checkbox" name="pledge" value="Keep water edges waste-free"><span><strong>Keep water edges waste-free</strong><small>Use bins and join organised clean-ups; avoid hazardous materials.</small></span></label>
+        <label class="pledge-option"><input type="checkbox" name="pledge" value="Join native plantation drives"><span><strong>Join native plantation drives</strong><small>Work with local experts and obtain permission first.</small></span></label>
+        <label class="pledge-option"><input type="checkbox" name="pledge" value="Report responsibly"><span><strong>Report responsibly</strong><small>Share observations from safe public spaces without disturbing wildlife.</small></span></label>
+        <div class="form-footer"><span class="small muted">No email or phone number required.</span><button class="button button-primary" type="submit">Save my pledge</button></div>
+      </form>
+      <div id="pledge-thanks" class="panel section-gap"></div>
+    </section>
+
+    <section class="page" id="page-dashboard" data-page="dashboard" aria-labelledby="dashboard-title">
+      <div class="page-heading"><div><p class="eyebrow">PROJECT OVERVIEW</p><h1 id="dashboard-title">Community dashboard</h1><p class="muted">All counts include clearly marked demo records and locally saved activity on this device.</p></div><button id="export-csv" class="button button-outline" type="button">↓ Export reports CSV</button></div>
+      <div class="stats-grid" id="dashboard-stats"></div>
+      <div class="two-column">
+        <article class="panel"><h2>Reports by type</h2><canvas id="report-type-chart" height="220" aria-label="Reports grouped by threat type"></canvas></article>
+        <article class="panel"><h2>Reports by status</h2><canvas id="report-status-chart" height="220" aria-label="Reports grouped by review status"></canvas></article>
+      </div>
+      <div class="two-column section-gap">
+        <article class="panel"><h2>Corridor scores over time</h2><canvas id="dashboard-score-chart" height="220" aria-label="Corridor scores over time"></canvas></article>
+        <article class="panel"><h2>Recent activity</h2><div id="dashboard-activity"></div></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-privacy" data-page="privacy" aria-labelledby="privacy-title">
+      <div class="page-heading"><div><p class="eyebrow">YOUR SAFETY COMES FIRST</p><h1 id="privacy-title">Privacy &amp; safety</h1><p class="muted">BGEN is a classroom demo and stores submissions in this browser only.</p></div></div>
+      <div class="two-column">
+        <article class="panel"><h2>Stay safe outdoors</h2><ul class="friendly-list"><li>Do not trespass or enter restricted, private, or unsafe places.</li><li>Do not touch hazardous waste, unknown substances, or wildlife.</li><li>Observe from a safe, public location and leave if you feel unsafe.</li><li>Do not confront people or take photographs of individuals.</li><li>For urgent hazards, contact local authorities—not this demo app.</li></ul></article>
+        <article class="panel"><h2>Data and privacy</h2><ul class="friendly-list"><li>Reports and pledges remain on this device; clearing browser storage removes them.</li><li>This demo has no login or server. The selected role is a local demonstration control, not authentication.</li><li>Visitor and Volunteer views show approximate report locations. Coordinators can see exact local coordinates.</li><li>Photos are resized/re-encoded in your browser to remove embedded metadata before storage.</li><li>Do not enter names, contact details, or other sensitive personal information.</li></ul><button class="button button-outline" id="clear-local-data" type="button">Clear saved local activity</button></article>
+      </div>
+      <div class="panel section-gap"><h2>For a future backend</h2><p>Use verified accounts, bcrypt password hashing, short-lived JWTs, rate limiting, secure headers, and parameterised SQLite queries. Enforce roles on the server as well as in the interface, minimise location precision and retention, and avoid treating this browser-only role switch as access control.</p></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-item active" data-page-link="home" type="button"><span>⌂</span>Home</button>
+    <button class="nav-item" data-page-link="learn" type="button"><span>✳</span>Learn</button>
+    <button class="nav-item" data-page-link="report" type="button"><span>＋</span>Report</button>
+    <button class="nav-item" data-page-link="assess" type="button"><span>◈</span>Assess</button>
+    <button class="nav-item" data-page-link="more" type="button"><span>•••</span>More</button>
+  </nav>
+  <div class="more-menu" id="more-menu" hidden>
+    <button data-go="priority" type="button">Priority ranking</button><button data-go="graph" type="button">Graph analysis</button>
+    <button data-go="dashboard" type="button">Dashboard</button><button data-go="pledge" type="button">Stewardship pledge</button><button data-go="privacy" type="button">Privacy &amp; safety</button>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

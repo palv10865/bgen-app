@@ -1,0 +1,52 @@
+{
+  "demoLabel": "DEMO DATA — illustrative classroom examples, not verified ecological survey data.",
+  "center": [19.2856, 72.8691],
+  "patches": [
+    { "id": "p1", "name": "Demo Mangrove Edge", "lat": 19.292, "lng": 72.861, "importance": 5 },
+    { "id": "p2", "name": "Demo Wetland Pocket", "lat": 19.286, "lng": 72.875, "importance": 4 },
+    { "id": "p3", "name": "Demo Green Commons", "lat": 19.279, "lng": 72.867, "importance": 3 },
+    { "id": "p4", "name": "Demo Hill Patch", "lat": 19.297, "lng": 72.883, "importance": 4 },
+    { "id": "p5", "name": "Demo Creek Buffer", "lat": 19.271, "lng": 72.878, "importance": 2 },
+    { "id": "p6", "name": "Demo Park Patch", "lat": 19.302, "lng": 72.849, "importance": 3 }
+  ],
+  "corridors": [
+    { "id": "c1", "name": "Demo Creek Link", "from": "p1", "to": "p2", "importance": 5, "score": 8, "coordinates": [[19.292,72.861],[19.290,72.866],[19.286,72.875]] },
+    { "id": "c2", "name": "Demo Wetland Greenway", "from": "p2", "to": "p3", "importance": 4, "score": 12, "coordinates": [[19.286,72.875],[19.283,72.871],[19.279,72.867]] },
+    { "id": "c3", "name": "Demo Hill Connection", "from": "p2", "to": "p4", "importance": 5, "score": 6, "coordinates": [[19.286,72.875],[19.292,72.880],[19.297,72.883]] },
+    { "id": "c4", "name": "Demo Commons Buffer", "from": "p3", "to": "p5", "importance": 2, "score": 15, "coordinates": [[19.279,72.867],[19.275,72.872],[19.271,72.878]] },
+    { "id": "c5", "name": "Demo Park Spur", "from": "p1", "to": "p6", "importance": 3, "score": 10, "coordinates": [[19.292,72.861],[19.297,72.854],[19.302,72.849]] }
+  ],
+  "brokenLinks": [
+    { "from": "p4", "to": "p6", "name": "Demo potential gap: Hill Patch ↔ Park Patch" }
+  ],
+  "assets": [
+    { "id":"a1","type":"water","name":"Demo creek reach","coordinates":[[19.293,72.858],[19.291,72.862],[19.289,72.860],[19.290,72.856]] },
+    { "id":"a2","type":"water","name":"Demo wetland","coordinates":[[19.288,72.875],[19.286,72.878],[19.283,72.876],[19.284,72.872]] },
+    { "id":"a3","type":"water","name":"Demo pond","coordinates":[[19.274,72.869],[19.272,72.872],[19.270,72.870],[19.271,72.867]] },
+    { "id":"a4","type":"barriers","name":"Demo road crossing","coordinates":[19.289,72.868] },
+    { "id":"a5","type":"actions","name":"Demo community action site","coordinates":[19.280,72.879] }
+  ],
+  "reports": [
+    { "id":"r1","type":"Dumping","description":"Demo report: illustrative litter observation near a water edge.","date":"2026-03-12","status":"pending","coordinates":[19.294,72.871] },
+    { "id":"r2","type":"Barrier","description":"Demo report: illustrative connectivity barrier observation.","date":"2026-02-22","status":"verified","coordinates":[19.281,72.860] },
+    { "id":"r3","type":"Pollution","description":"Demo report: illustrative water quality concern.","date":"2026-03-03","status":"referred","coordinates":[19.275,72.881] }
+  ],
+  "assessments": [
+    { "id":"d1","assetId":"c1","date":"2025-11-18","scores":[1,1,2,1,1,2] },
+    { "id":"d2","assetId":"c1","date":"2026-03-04","scores":[2,1,2,1,1,1] },
+    { "id":"d3","assetId":"c2","date":"2026-02-14","scores":[2,2,2,2,2,2] },
+    { "id":"d4","assetId":"c3","date":"2026-03-08","scores":[1,1,1,1,1,1] },
+    { "id":"d5","assetId":"c4","date":"2026-01-26","scores":[3,2,3,2,3,2] },
+    { "id":"d6","assetId":"c5","date":"2026-02-28","scores":[2,2,1,2,1,2] }
+  ],
+  "learn": {
+    "concepts": [
+      { "title":"Core area","icon":"◉","description":"A larger, important habitat area where native species can live and reproduce." },
+      { "title":"Corridor","icon":"↔","description":"A connected strip or route that can help species move between habitat areas." },
+      { "title":"Stepping stone","icon":"◇","description":"A small habitat patch that offers a resting place between larger natural areas." },
+      { "title":"Buffer zone","icon":"◌","description":"An area around sensitive habitat that can reduce pressure from nearby activities." },
+      { "title":"Matrix","icon":"▦","description":"The wider landscape surrounding patches and corridors; its character affects movement." }
+    ],
+    "threats": ["Habitat loss or fragmentation from development","Waste dumping and water pollution","Barriers that interrupt movement","Invasive species or poorly planned planting","Disturbance to wildlife and sensitive habitat"]
+  }
+}
